@@ -1,0 +1,132 @@
+<?php
+    require('hnf/essentials.php');
+    require('hnf/db_config.php');
+    adminLogin();
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Rooms</title>
+    <?php require('hnf/links.php'); ?>
+</head>
+<body class="bg-light">
+
+<?php require('hnf/header.php'); ?>
+
+<div class="container-fluid" id="main-content">
+    <div class="row">
+        <div class="col-lg-10 ms-auto p-4 overflow-hidden">
+            <h3 class="mb-4">ROOMS</h3>
+
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body">
+
+                    
+                    <div class="text-end mb-4">
+                        <button type="button" 
+                                class="btn btn-dark shadow-none btn-sm" 
+                                data-bs-toggle="modal" 
+                                data-bs-target="#add-room-modal">
+                            <i class="bi bi-plus-square"></i> Add
+                        </button>
+                    </div>
+
+                    <div class="table-responsive-lg" style="height: 450px; overflow-y: scroll;">
+                        <table class="table table-hover border">
+                            <thead>
+                                <tr class="bg-dark text-light">
+                                    <th scope="col">#</th>
+                                    <th scope="col">Name</th>
+                                    <th scope="col">Area</th>
+                                    <th scope="col">Guests</th>
+                                    <th scope="col">Price</th>
+                                    <th scope="col">Quantity</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="room-data">
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<!-- Add Room Modal -->
+<div class="modal fade" id="add-room-modal" data-bs-backdrop="static" data-bs-keyboard="true" tabindex="-1" aria-labelledby="addRoomLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <form id="add-room-form" auitocomplete="off">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addRoomLabel">Add Room</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">Name</label>
+                            <input type="text" name="name" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">Area</label>
+                            <input type="number" min="1" name="area" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">Price</label>
+                            <input type="number" min="1" name="price" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">Quantity</label>
+                            <input type="number" min="1" name="quantity" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">Adult (Max.)</label>
+                            <input type="number" min="1" name="adult" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label fw-bold">Children (Max.)</label>
+                            <input type="number" min="1" name="children" class="form-control shadow-none" required>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label fw-bold">Features</label>
+                            <div class="row">
+                                <?php
+                                    $res = selectAll('features');
+                                    while($opt = mysqli_fetch_assoc($res)){
+                                        echo"
+                                            <div class='col-md-3'>
+                                                <label>
+                                                    <input type='checkbox' name'features' values='$opt[id]' class='form-check-input shadow-none'>
+                                                    $opt[name]
+                                                </label>
+                                            </div>
+                                        ";
+                                    }
+                                ?>
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+                <div class="modal-footer">
+                    <button type="reset" class="btn btn-secondary shadow-none" data-bs-dismiss="modal">CANCEL</button>
+                    <button type="submit" class="btn btn-primary shadow-none">SUBMIT</button>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<?php require("hnf/scripts.php"); ?>
+</body>
+</html>
